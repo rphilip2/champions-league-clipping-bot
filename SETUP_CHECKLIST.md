@@ -20,8 +20,8 @@ Accounts and keys (about 3-4 hours total, can be spread over the week):
       Facebook Page, plus a free **Meta developer app** with Instagram Graph API access.
 - [ ] **football-data.org** free API key.
 - [ ] **Google Drive folder** `Midweek Lights` with subfolders `Plans`, `Previews`, `Approved`,
-      `Reports`. Share it with Claude's Drive connector account. Add the `Previews` and `Approved`
-      folder IDs (the part of the URL after `/folders/`) as secrets too.
+      `Reports`, `Published`. Share it with Claude's Drive connector account. Add the `Previews`, `Approved` and
+      `Published` folder IDs (the part of the URL after `/folders/`) as secrets too.
 - [ ] **Generate the refresh token** (one token covers YouTube and Drive) by running
       `python scripts/get_refresh_token.py` on your own laptop. It opens a browser for you to
       sign in and saves the token to your local `.env` without printing it.
@@ -52,7 +52,7 @@ Decisions (about 1 hour):
 - [ ] ffmpeg assembly with burned-in captions; one full sample short to Drive `Previews`. (assembly done; sample pending)
 - [x] `scripts/get_refresh_token.py` for YouTube + Drive OAuth.
 - [x] YouTube and Instagram uploaders (dry-run mode by default).
-- [ ] Drive upload of previews and reading of the `Approved` folder.
+- [x] Drive upload of previews and reading of the `Approved` folder.
 - [ ] Fill in the jobs in `.github/workflows/pipeline.yml`.
 - [ ] Draft answers for the YouTube API audit form.
 - [ ] Week-one summary in Drive: what works, what's blocked, what Reuben needs to do next.
