@@ -43,4 +43,4 @@ API keys are GitHub Actions secrets. See `SETUP_CHECKLIST.md`.
 
 ## License
 
-Code: MIT (to be added). Generated videos are not included.
+Code: MIT (see `LICENSE`). Generated videos are not included.

@@ -43,7 +43,7 @@ Decisions (about 1 hour):
 
 ## Claude does
 
-- [ ] Commit these setup files and scaffold the package (`pyproject.toml`, `src/`, `tests/`).
+- [x] Commit these setup files and scaffold the package (`pyproject.toml`, `src/`, `tests/`).
 - [ ] football-data.org client with caching and rate limiting (10 req/min).
 - [ ] Style module (palette, fonts, 1080x1920 template) using the dataviz skill.
 - [ ] First renderers: score card, standings table, "what each team needs" scenario.
