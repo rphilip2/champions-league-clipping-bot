@@ -13,8 +13,9 @@ from matplotlib.patches import FancyBboxPatch
 from midweek_lights.data.qualification import TeamOutlook
 from midweek_lights.render import style
 
-ROW_H = 86
+ROW_H = 76
 TOP = 600
+MAX_ROWS = (style.CONTENT_BOTTOM - TOP) // ROW_H  # 7 rows fit above the caption band
 
 
 def draw_scenario(
@@ -24,7 +25,7 @@ def draw_scenario(
     title: str = "What each team needs",
     t: float = 10.0,
 ) -> Figure:
-    rows = outlooks[:10]  # 10 rows end above the disclaimer and the app's own UI
+    rows = outlooks[:MAX_ROWS]
     fig = style.new_frame()
     ax = style.content_axes(fig)
     left, right = style.SAFE_LEFT, style.WIDTH_PX - style.SAFE_RIGHT

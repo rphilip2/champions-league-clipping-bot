@@ -8,8 +8,9 @@ from matplotlib.patches import Rectangle
 from midweek_lights.data.models import StandingRow
 from midweek_lights.render import style
 
-ROW_H = 74
+ROW_H = 64
 TOP = 560
+MAX_ROWS = (style.CONTENT_BOTTOM - TOP) // ROW_H  # 10 rows fit above the caption band
 
 
 def zone(position: int) -> tuple[str, str]:
@@ -27,7 +28,7 @@ def draw_standings(
     highlight: set[str] | None = None,
     t: float = 10.0,
 ) -> Figure:
-    rows = rows[:12]  # 12 rows end above the disclaimer and the app's own UI
+    rows = rows[:MAX_ROWS]
     highlight = highlight or set()
     fig = style.new_frame()
     ax = style.content_axes(fig)

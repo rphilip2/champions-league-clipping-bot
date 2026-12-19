@@ -40,6 +40,12 @@ SAFE_BOTTOM = 420
 SAFE_LEFT = 72
 SAFE_RIGHT = 150
 
+# Vertical bands inside the safe box. Graphics stay above CONTENT_BOTTOM so burned-in
+# captions (CAPTION_TOP..CAPTION_BOTTOM) never sit on top of data.
+CONTENT_BOTTOM = 1200
+CAPTION_TOP = 1240
+CAPTION_BOTTOM = 1440
+
 # --- Colour -------------------------------------------------------------------------------
 SURFACE = "#0e1525"  # floodlit-night navy, the frame background
 SURFACE_RAISED = "#18223a"  # cards and table rows sitting on the surface
