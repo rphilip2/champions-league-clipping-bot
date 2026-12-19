@@ -24,8 +24,6 @@ SCOPES = [
 
 
 def credentials(settings: Settings):
-    from google.oauth2.credentials import Credentials
-
     missing = [
         name
         for name, value in [
@@ -37,6 +35,10 @@ def credentials(settings: Settings):
     ]
     if missing:
         raise RuntimeError(f"Missing Google settings: {', '.join(missing)}")
+    # Imported after the check so a missing secret gives a clear message even without the
+    # optional google extra installed (CI runs tests with only the dev extra).
+    from google.oauth2.credentials import Credentials
+
     return Credentials(
         token=None,
         refresh_token=settings.google_refresh_token,
