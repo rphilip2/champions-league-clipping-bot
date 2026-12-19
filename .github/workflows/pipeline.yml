@@ -1,19 +1,95 @@
 name: pipeline
 
-# Jobs are filled in once the stages exist (see SETUP_CHECKLIST.md). For now this only
-# proves the package installs on a schedule-capable runner.
+# Free on a public repo. Times are UTC. Champions League nights are Tue/Wed (sometimes Thu),
+# so we post the morning after. Logs are public: the code logs counts only, never content.
 on:
+  schedule:
+    - cron: "0 7 * * 1"        # Monday 07:00 - data snapshot for the weekly plan
+    - cron: "0 */6 * * *"      # every 6 h - render any new scripts to Drive Previews
+    - cron: "30 11 * * 3,4,5"  # Wed/Thu/Fri 11:30 - publish whatever is in Approved
+    - cron: "0 18 * * 0"       # Sunday 18:00 - weekly report
   workflow_dispatch:
+    inputs:
+      step:
+        description: "Which step to run by hand"
+        required: true
+        type: choice
+        options: [snapshot, render, publish, report]
 
 permissions:
   contents: read
 
+concurrency:
+  group: pipeline-${{ github.event.schedule || inputs.step }}
+  cancel-in-progress: false
+
+env:
+  FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+  GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+  GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+  GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+  DRIVE_PLANS_FOLDER_ID: ${{ secrets.DRIVE_PLANS_FOLDER_ID }}
+  DRIVE_PREVIEWS_FOLDER_ID: ${{ secrets.DRIVE_PREVIEWS_FOLDER_ID }}
+  DRIVE_APPROVED_FOLDER_ID: ${{ secrets.DRIVE_APPROVED_FOLDER_ID }}
+  DRIVE_PUBLISHED_FOLDER_ID: ${{ secrets.DRIVE_PUBLISHED_FOLDER_ID }}
+  DRIVE_REPORTS_FOLDER_ID: ${{ secrets.DRIVE_REPORTS_FOLDER_ID }}
+  INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+  INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+  # Repository *variables* (not secrets) so Reuben can flip them in Settings without a PR.
+  DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+  YOUTUBE_PUBLIC: ${{ vars.YOUTUBE_PUBLIC || 'false' }}
+
 jobs:
-  placeholder:
+  snapshot:
+    if: github.event.schedule == '0 7 * * 1' || inputs.step == 'snapshot'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -e ".[google]"
+      - run: midweek-lights snapshot
+
+  render:
+    if: github.event.schedule == '0 */6 * * *' || inputs.step == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - name: Install (CPU-only PyTorch keeps the download small)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[google,voice]"
+      - name: Cache the Kokoro model
+        uses: actions/cache@v4
         with:
-          python-version: "3.11"
-      - run: pip install -e . && midweek-lights --version
+          path: ~/.cache/huggingface
+          key: kokoro-82m-v1
+      - run: midweek-lights render
+
+  publish:
+    if: github.event.schedule == '30 11 * * 3,4,5' || inputs.step == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -e ".[google]"
+      - run: midweek-lights publish
+
+  report:
+    if: github.event.schedule == '0 18 * * 0' || inputs.step == 'report'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -e ".[google]"
+      - run: midweek-lights report
