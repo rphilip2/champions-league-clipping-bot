@@ -21,7 +21,7 @@ dependencies = [
 voice = ["kokoro>=0.9.4", "soundfile>=0.12"]
 # Google + YouTube clients for Drive and uploads.
 google = ["google-api-python-client>=2.100", "google-auth>=2.23", "google-auth-oauthlib>=1.1"]
-dev = ["pytest>=8", "ruff>=0.5"]
+dev = ["pytest>=8", "ruff>=0.5", "soundfile>=0.12"]
 
 [project.scripts]
 midweek-lights = "midweek_lights.cli:main"
