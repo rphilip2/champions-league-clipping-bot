@@ -1,0 +1,19 @@
+name: pipeline
+
+# Jobs are filled in once the stages exist (see SETUP_CHECKLIST.md). For now this only
+# proves the package installs on a schedule-capable runner.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e . && midweek-lights --version

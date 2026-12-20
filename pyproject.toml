@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "midweek-lights"
+version = "0.1.0"
+description = "Footage-free Champions League stats shorts, generated from data."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.13"  # kokoro does not support 3.13 yet
+dependencies = [
+    "requests>=2.31",
+    "matplotlib>=3.8",
+    "mplsoccer>=1.2",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# Heavy (PyTorch). Installed only where narration is generated.
+voice = ["kokoro>=0.9.4", "soundfile>=0.12"]
+# Google + YouTube clients for Drive and uploads.
+google = ["google-api-python-client>=2.100", "google-auth>=2.23", "google-auth-oauthlib>=1.1"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+midweek-lights = "midweek_lights.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

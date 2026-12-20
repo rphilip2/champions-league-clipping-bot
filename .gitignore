@@ -1,0 +1,23 @@
+# Secrets: never commit
+.env
+client_secret*.json
+token*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Generated media and caches: previews go to Google Drive, never the repo (CLAUDE.md rule 2)
+.cache/
+output/
+*.mp4
+*.wav
+*.mp3
+*.png
+!docs/**/*.png
