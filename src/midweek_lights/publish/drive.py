@@ -100,10 +100,27 @@ class Drive:
                 _, done = downloader.next_chunk()
         return path
 
+    def list_json(self, folder_id: str, suffix: str) -> list[dict]:
+        """JSON files in a folder whose name ends with `suffix`, skipping ones already done."""
+        query = f"'{folder_id}' in parents and name contains '{suffix}' and trashed=false"
+        resp = (
+            self.service.files()
+            .list(q=query, fields="files(id,name,appProperties)", pageSize=100)
+            .execute()
+        )
+        out = []
+        for f in resp.get("files", []):
+            if not f["name"].endswith(suffix) or (f.get("appProperties") or {}).get("rendered"):
+                continue
+            raw = self.service.files().get_media(fileId=f["id"]).execute()
+            out.append({"id": f["id"], "name": f["name"], "spec": json.loads(raw)})
+        return out
+
+    def set_props(self, file_id: str, props: dict[str, str]) -> None:
+        self.service.files().update(fileId=file_id, body={"appProperties": props}).execute()
+
     def mark_posted(self, video: DriveVideo, platform: str, post_id: str) -> None:
-        self.service.files().update(
-            fileId=video.id, body={"appProperties": {platform: post_id}}
-        ).execute()
+        self.set_props(video.id, {platform: post_id})
 
     def move_to_published(self, video: DriveVideo) -> None:
         target = self.settings.drive_published_folder_id

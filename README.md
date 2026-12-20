@@ -37,7 +37,15 @@ pytest
 GitHub Actions in `.github/workflows/`:
 
 - `ci.yml`: lint and tests on every pull request.
-- `pipeline.yml`: Monday plan, render, publish and Sunday report (scheduled or run by hand).
+- `pipeline.yml`: Monday data snapshot, render (every 6 h), publish (Wed-Fri) and Sunday
+  report. Each step can also be run by hand from the Actions tab.
+
+Commands (same in CI and locally): `midweek-lights sample | voice-samples | snapshot | render |
+publish | report`.
+
+Two repository *variables* (Settings > Secrets and variables > Actions > Variables) control
+posting: `DRY_RUN` (default `true`: nothing is posted) and `YOUTUBE_PUBLIC` (default `false`;
+set to `true` only after the YouTube API audit passes).
 
 API keys are GitHub Actions secrets. See `SETUP_CHECKLIST.md`.
 

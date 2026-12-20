@@ -19,9 +19,12 @@ Accounts and keys (about 3-4 hours total, can be spread over the week):
 - [ ] **Instagram professional account** (Creator or Business) under the same handle, linked to a
       Facebook Page, plus a free **Meta developer app** with Instagram Graph API access.
 - [ ] **football-data.org** free API key.
-- [ ] **Google Drive folder** `Midweek Lights` with subfolders `Plans`, `Previews`, `Approved`,
-      `Reports`, `Published`. Share it with Claude's Drive connector account. Add the `Previews`, `Approved` and
-      `Published` folder IDs (the part of the URL after `/folders/`) as secrets too.
+- [ ] **Google Drive folder** `Midweek Lights` (Claude created it with subfolders `Plans`,
+      `Previews`, `Approved`, `Published`, `Reports`). If the YouTube channel uses a different
+      Google account from your own, share `Midweek Lights` with that account as Editor. Add the
+      five subfolder IDs (the part of the URL after `/folders/`) as secrets
+      `DRIVE_PLANS_FOLDER_ID`, `DRIVE_PREVIEWS_FOLDER_ID`, `DRIVE_APPROVED_FOLDER_ID`,
+      `DRIVE_PUBLISHED_FOLDER_ID`, `DRIVE_REPORTS_FOLDER_ID`.
 - [ ] **Generate the refresh token** (one token covers YouTube and Drive) by running
       `python scripts/get_refresh_token.py` on your own laptop. It opens a browser for you to
       sign in and saves the token to your local `.env` without printing it.
@@ -53,7 +56,7 @@ Decisions (about 1 hour):
 - [x] `scripts/get_refresh_token.py` for YouTube + Drive OAuth.
 - [x] YouTube and Instagram uploaders (dry-run mode by default).
 - [x] Drive upload of previews and reading of the `Approved` folder.
-- [ ] Fill in the jobs in `.github/workflows/pipeline.yml`.
+- [x] Fill in the jobs in `.github/workflows/pipeline.yml`.
 - [ ] Draft answers for the YouTube API audit form.
 - [ ] Week-one summary in Drive: what works, what's blocked, what Reuben needs to do next.
 
