@@ -22,8 +22,9 @@ Accounts and keys (about 3-4 hours total, can be spread over the week):
 - [ ] **Google Drive folder** `Midweek Lights` with subfolders `Plans`, `Previews`, `Approved`,
       `Reports`. Share it with Claude's Drive connector account. Add the `Previews` and `Approved`
       folder IDs (the part of the URL after `/folders/`) as secrets too.
-- [ ] **Generate refresh tokens** for YouTube and Drive by running the small script Claude writes
-      (`scripts/get_refresh_token.py`) on your own laptop. It opens a browser for you to sign in.
+- [ ] **Generate the refresh token** (one token covers YouTube and Drive) by running
+      `python scripts/get_refresh_token.py` on your own laptop. It opens a browser for you to
+      sign in and saves the token to your local `.env` without printing it.
 - [ ] **Add GitHub Actions secrets** (repo > Settings > Secrets and variables > Actions), names as in
       `.env.example`. Paste values there only, never in chat.
 
@@ -49,7 +50,7 @@ Decisions (about 1 hour):
 - [x] First renderers: score card, standings table, "what each team needs" scenario.
 - [ ] Kokoro voice module + 3-4 voice samples to Drive for Reuben to choose. (module done; samples pending)
 - [ ] ffmpeg assembly with burned-in captions; one full sample short to Drive `Previews`. (assembly done; sample pending)
-- [ ] `scripts/get_refresh_token.py` for YouTube + Drive OAuth.
+- [x] `scripts/get_refresh_token.py` for YouTube + Drive OAuth.
 - [ ] YouTube and Instagram uploaders (dry-run mode by default).
 - [ ] Drive upload of previews and reading of the `Approved` folder.
 - [ ] Fill in the jobs in `.github/workflows/pipeline.yml`.
