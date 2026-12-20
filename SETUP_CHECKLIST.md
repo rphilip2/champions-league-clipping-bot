@@ -45,7 +45,7 @@ Decisions (about 1 hour):
 
 - [x] Commit these setup files and scaffold the package (`pyproject.toml`, `src/`, `tests/`).
 - [x] football-data.org client with caching and rate limiting (10 req/min).
-- [ ] Style module (palette, fonts, 1080x1920 template) using the dataviz skill.
+- [x] Style module (palette, fonts, 1080x1920 template) using the dataviz skill.
 - [ ] First renderers: score card, standings table, "what each team needs" scenario.
 - [ ] Kokoro voice module + 3-4 voice samples to Drive for Reuben to choose.
 - [ ] ffmpeg assembly with burned-in captions; one full sample short to Drive `Previews`.
