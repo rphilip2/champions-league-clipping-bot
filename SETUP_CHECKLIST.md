@@ -47,7 +47,7 @@ Decisions (about 1 hour):
 - [x] football-data.org client with caching and rate limiting (10 req/min).
 - [x] Style module (palette, fonts, 1080x1920 template) using the dataviz skill.
 - [x] First renderers: score card, standings table, "what each team needs" scenario.
-- [ ] Kokoro voice module + 3-4 voice samples to Drive for Reuben to choose.
+- [ ] Kokoro voice module + 3-4 voice samples to Drive for Reuben to choose. (module done; samples pending)
 - [ ] ffmpeg assembly with burned-in captions; one full sample short to Drive `Previews`.
 - [ ] `scripts/get_refresh_token.py` for YouTube + Drive OAuth.
 - [ ] YouTube and Instagram uploaders (dry-run mode by default).
