@@ -128,7 +128,7 @@ def new_frame(show_brand: bool = True) -> Figure:
         )
         fig.text(
             0.5,
-            px_y(HEIGHT_PX - SAFE_BOTTOM + 60),
+            px_y(HEIGHT_PX - SAFE_BOTTOM - 20),
             DISCLAIMER,
             fontsize=TYPE.footnote * 0.8,
             color=INK_SECONDARY,
