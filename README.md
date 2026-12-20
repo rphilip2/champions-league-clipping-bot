@@ -49,6 +49,10 @@ set to `true` only after the YouTube API audit passes).
 
 API keys are GitHub Actions secrets. See `SETUP_CHECKLIST.md`.
 
+## Privacy
+
+See [`PRIVACY.md`](PRIVACY.md). It is linked from the YouTube API audit application.
+
 ## License
 
 Code: MIT (see `LICENSE`). Generated videos are not included.
