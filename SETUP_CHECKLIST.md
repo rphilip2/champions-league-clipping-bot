@@ -48,7 +48,7 @@ Decisions (about 1 hour):
 - [x] Style module (palette, fonts, 1080x1920 template) using the dataviz skill.
 - [x] First renderers: score card, standings table, "what each team needs" scenario.
 - [ ] Kokoro voice module + 3-4 voice samples to Drive for Reuben to choose. (module done; samples pending)
-- [ ] ffmpeg assembly with burned-in captions; one full sample short to Drive `Previews`.
+- [ ] ffmpeg assembly with burned-in captions; one full sample short to Drive `Previews`. (assembly done; sample pending)
 - [ ] `scripts/get_refresh_token.py` for YouTube + Drive OAuth.
 - [ ] YouTube and Instagram uploaders (dry-run mode by default).
 - [ ] Drive upload of previews and reading of the `Approved` folder.
