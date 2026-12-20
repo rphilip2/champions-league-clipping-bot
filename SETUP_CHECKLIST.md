@@ -51,7 +51,7 @@ Decisions (about 1 hour):
 - [ ] Kokoro voice module + 3-4 voice samples to Drive for Reuben to choose. (module done; samples pending)
 - [ ] ffmpeg assembly with burned-in captions; one full sample short to Drive `Previews`. (assembly done; sample pending)
 - [x] `scripts/get_refresh_token.py` for YouTube + Drive OAuth.
-- [ ] YouTube and Instagram uploaders (dry-run mode by default).
+- [x] YouTube and Instagram uploaders (dry-run mode by default).
 - [ ] Drive upload of previews and reading of the `Approved` folder.
 - [ ] Fill in the jobs in `.github/workflows/pipeline.yml`.
 - [ ] Draft answers for the YouTube API audit form.
